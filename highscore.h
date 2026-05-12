@@ -55,8 +55,6 @@ void render_highscore(Highscore *h, SDL_Renderer *renderer);
 void handle_highscore_event(Highscore *h, SDL_Event event, int *running);
 void free_highscore(Highscore *h);
 void validate_entry(Highscore *h);
-
-// These helper names are kept as per your original file
 void save_scores(Highscore *h);
 void load_scores(Highscore *h);
 

@@ -28,7 +28,7 @@ void load_scores(Highscore *h) {
         fclose(f);
     }
 
-    // Parallel array sorting (Descending)
+   
     for (i = 0; i < count - 1; i++) {
         for (j = 0; j < count - i - 1; j++) {
             if (all_scores[j] < all_scores[j + 1]) {
@@ -43,7 +43,7 @@ void load_scores(Highscore *h) {
         }
     }
 
-    // Push only top 3 to the struct for display
+  
     for (i = 0; i < 3; i++) {
         if (i < count) {
             h->scores[i] = all_scores[i];
@@ -64,7 +64,7 @@ void init_highscore(Highscore *h, SDL_Renderer *renderer, int playerScore)
     h->interface = 0;
     h->playerName[0] = '\0';
 
-    // Image loading
+   
     surface = IMG_Load("img/png/background-01.png");
     if (surface) { h->background_entry = SDL_CreateTextureFromSurface(renderer, surface); SDL_FreeSurface(surface); }
     surface = IMG_Load("img/png/background-01.png");
@@ -72,7 +72,7 @@ void init_highscore(Highscore *h, SDL_Renderer *renderer, int playerScore)
     surface = IMG_Load("img/png/star-01-01.png");
     if (surface) { h->star = SDL_CreateTextureFromSurface(renderer, surface); SDL_FreeSurface(surface); }
 
-    // Input box
+   
     surface = IMG_Load("img/png/input-01.png");
     if (surface) {
         h->input.texture = SDL_CreateTextureFromSurface(renderer, surface);
@@ -81,7 +81,7 @@ void init_highscore(Highscore *h, SDL_Renderer *renderer, int playerScore)
     } else { h->input.pos.w = 400; h->input.pos.h = 60; }
     h->input.pos.x = (1280 - h->input.pos.w) / 2; h->input.pos.y = 250;
 
-    // Validate button
+    
     surface = IMG_Load("img/png/validate-01.png");
     if (surface) {
         h->validate.texture = SDL_CreateTextureFromSurface(renderer, surface);
@@ -90,7 +90,7 @@ void init_highscore(Highscore *h, SDL_Renderer *renderer, int playerScore)
     } else { h->validate.pos.w = 200; h->validate.pos.h = 60; }
     h->validate.pos.x = (1280 - h->validate.pos.w) / 2; h->validate.pos.y = h->input.pos.y + 100;
 
-    // Back & Quit
+    
     surface = IMG_Load("img/png/return-01.png");
     if (surface) {
         h->back.texture = SDL_CreateTextureFromSurface(renderer, surface);
@@ -123,14 +123,14 @@ void validate_entry(Highscore *h)
 {
     if (strlen(h->playerName) == 0) strcpy(h->playerName, "Player");
 
-    // FIX: Use "a" to append every score to the file
+    
     FILE *f = fopen("scores.txt", "a");
     if (f) {
         fprintf(f, "%s %d\n", h->playerName, h->playerScore);
         fclose(f);
     }
 
-    load_scores(h); // Refresh top 3 display from the updated file
+    load_scores(h); 
 
     h->interface = 1;
     Mix_HaltMusic();
